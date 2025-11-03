@@ -1,75 +1,84 @@
-Here’s a professional `README.md` file tailored for your Python project, based on the uploaded document **“Report on AI assisted studies on understanding the interaction between plastic degrading and non-degrading bacteria found in water bodies.”**
+---
+
+# 🧬 Machine Learning Reveals Microbial Interactions Driving Plastic Degradation Across Plastisphere Environments
+
+This repository contains code, data, and results from the study on **machine learning–based analysis of microbial interactions** between **plastic-degrading** and **non-degrading bacteria** across different aquatic environments.
 
 ---
 
-# Microbial Interaction Analysis — Machine Learning Study
+## 📘 Project Overview
 
-This repository contains the source code and analysis workflows for studying the **interaction between plastic-degrading and non-degrading bacteria** found in various water bodies using **machine learning (ML)** methods.
+The study investigates **how microbial communities interact within the plastisphere** — the micro-ecosystems that form on plastic waste in water bodies. Using **correlation analysis**, **machine learning modeling**, and **dimensionality reduction techniques**, this work uncovers both **linear** and **nonlinear relationships** driving plastic degradation.
+
+Key methods include:
+
+* **Pearson correlation analysis** for identifying bacterial co-occurrence trends.
+* **Random Forest regressors** for detecting non-linear dependencies.
+* **Principal Component Analysis (PCA)** and **K-Nearest Neighbors (KNN)** for classifying microbial compositions across **ocean, surface, and wastewater** samples.
 
 ---
 
-## 🧬 Project Overview
-
-This research explores the **relationships between bacterial species** that degrade plastics (PDB) and those that do not (NDB). The project employs data-driven techniques such as **correlation analysis**, **Random Forest modeling**, and **Principal Component Analysis (PCA)** to identify both **linear and non-linear relationships** among microbial communities and classify their associations with different water bodies.
-
----
-
-## 📊 Key Analyses
+## 📊 Analytical Pipeline
 
 ### 1. Correlation Analysis
 
-* Computed **Pearson’s correlation coefficients** between plastic-degrading and non-degrading bacteria.
-* Identified **strong positive associations** between specific bacteria pairs.
-* Visualized relationships using **Sankey diagrams** and **chord plots**.
+* Computed Pearson correlation coefficients between plastic-degrading (PDB) and non-degrading (NDB) bacteria.
+* Visualized strong positive associations via **Sankey** and **chord diagrams**.
+* Identified frequently interacting species such as *Uruburuella*, *Stenoxybacter*, and *Chitinivorax*.
 
-### 2. Random Forest-Based Interaction Modeling
+### 2. Random Forest Modeling
 
-* Trained **Random Forest regressors** (using `scikit-learn`) to capture **non-linear interactions**.
-* Applied feature selection to reduce multicollinearity (via **Mean Absolute Deviation** filtering).
-* Extracted **top feature importances** with models achieving R² > 0.6.
+* Used `RandomForestRegressor` from **Scikit-learn** to model PDB–NDB interactions.
+* Iterative feature selection based on **Mean Absolute Deviation (MAD)** to reduce multicollinearity.
+* Models with **R² > 0.6** retained for feature importance analysis.
 
 ### 3. Water Body Classification
 
-* Classified microbial communities from **ocean, surface, and wastewater** samples.
-* Applied **KNeighborsClassifier** for supervised classification.
-* Used **Principal Component Analysis (PCA)** for dimensionality reduction and cluster visualization.
+* Applied **KNeighborsClassifier** for predicting microbial community origin (ocean, surface, or wastewater).
+* Used **PCA** to reduce feature dimensions for clear visualization of clustering.
+* Observed that both PDB and NDB signatures influence clustering patterns, with distinct variance trends per water body.
 
 ---
 
-## 🧠 Machine Learning Components
+## 🧠 Tools & Libraries
 
 | Task                     | Algorithm                | Library            |
 | ------------------------ | ------------------------ | ------------------ |
 | Correlation Analysis     | Pearson Coefficient      | NumPy, SciPy       |
-| Feature Selection        | Mean Absolute Deviation  | NumPy, Pandas      |
-| Model Training           | Random Forest Regressor  | Scikit-learn       |
+| Feature Selection        | MAD Filtering            | Pandas             |
+| Model Training           | Random Forest            | Scikit-learn       |
 | Classification           | KNeighborsClassifier     | Scikit-learn       |
 | Dimensionality Reduction | PCA                      | Scikit-learn       |
-| Visualization            | Chord, Sankey, PCA Plots | Matplotlib, Plotly |
+| Visualization            | Sankey, Chord, PCA Plots | Matplotlib, Plotly |
 
 ---
 
 ## 📁 Repository Structure
 
 ```
-├── data/
-│   ├── pdb_samples.csv
-│   ├── ndb_samples.csv
-│   └── waterbody_labels.csv
-├── notebooks/
-│   ├── 01_correlation_analysis.ipynb
-│   ├── 02_random_forest_modeling.ipynb
-│   └── 03_pca_classification.ipynb
-├── src/
-│   ├── data_preprocessing.py
-│   ├── correlation_utils.py
-│   ├── model_training.py
-│   ├── visualization.py
-│   └── config.py
-├── results/
-│   ├── correlation_plots/
-│   ├── feature_importance/
-│   └── pca_visualizations/
+├── correlation_analaysis/
+│   ├── plastic_degraders
+│   │   └── {directories of platic degrading bacteria}
+│   ├── feature_importance.py
+│   ├── Correlation_analysis.py
+│   ├──imp_features_analysis.py
+│   ├──master.py
+│   ├──posi_high_corr_non-degraders_to_PDB.py
+│   ├──sankyplot.py
+│   └──target_specific.py
+│        
+├── Modified/
+│   └── Regular
+        ├── OrginalOTU_S_M.tsv
+│       ├── PlasticDegraderGenus_C_M.tsv
+│       └── reframe.py
+├── PDB_NDB_waterbody/
+│   └── pca.py
+├── plastic_degraders/
+│   └── {directories of platic degrading bacteria}/
+├── reformated/
+│   ├── normalized/
+│   └── original/
 ├── requirements.txt
 ├── README.md
 └── LICENSE
@@ -84,9 +93,9 @@ This research explores the **relationships between bacterial species** that degr
 git clone https://github.com/your-username/microbes-ml.git
 cd microbes-ml
 
-# Create a virtual environment
+# Create and activate a virtual environment
 python -m venv venv
-source venv/bin/activate   # (use venv\Scripts\activate on Windows)
+source venv/bin/activate  # (use venv\Scripts\activate on Windows)
 
 # Install dependencies
 pip install -r requirements.txt
@@ -94,37 +103,41 @@ pip install -r requirements.txt
 
 ---
 
-## 🧩 Usage
+## 🚀 Usage
 
-Run analysis modules individually or through the provided notebooks:
+Run analysis scripts directly or explore the step-by-step Jupyter notebooks.
 
 ```bash
-# Run correlation analysis
-python src/correlation_utils.py
-
-# Train Random Forest models
-python src/model_training.py
-
-# Perform PCA and classification
-python src/data_preprocessing.py
+# Correlation analysis
+python Correlation_analysis/master.py
 ```
-
-For visualization, refer to the notebooks under the `notebooks/` directory.
 
 ---
 
 ## 📚 References
 
 1. Pedregosa, F. et al. (2011). *Scikit-learn: Machine Learning in Python.* JMLR, 12, 2825–2830.
-2. Abdi, H., & Williams, L. J. (2010). *Principal Component Analysis.* WIREs Comput. Stat., 2, 433–459.
+2. Abdi, H. & Williams, L. J. (2010). *Principal Component Analysis.* WIREs Comput. Stat., 2, 433–459.
 
 ---
 
 ## 👩‍🔬 Authors
 
-**Arjun S. Kulathuvayal** and **Yanqing Su**
-Department of Mechanical and Aerospace Engineering,
-Utah State University, Logan, UT, USA
+**Machine Learning Reveals Microbial Interactions Driving Plastic Degradation Across Plastisphere Environments**
+
+**Authors:**
+Akib AI Mahir¹²┴, Arjun Sathyan Kulathuvayal³┴, Yunjian Lei⁴, Qijun Zhang⁵, Luguang Wang⁶, Yanqing Su³, and Liyuan Hou¹²⁶*
+
+¹ Utah Water Research Laboratory, 1600 Canyon Road, Logan, UT 84321, USA
+² Department of Civil and Environmental Engineering, Utah State University, Logan, UT 84322, USA
+³ School of Aerospace and Mechanical Engineering, University of Oklahoma, Norman, OK 73019, USA
+⁴ Computer Sciences Department, University of Wisconsin–Madison, Madison, WI 53706, USA
+⁵ Department of Bacteriology, University of Wisconsin–Madison, Madison, WI 53706, USA
+⁶ Department of Biological Engineering, Utah State University, Logan, UT 84322, USA
+
+**Corresponding Author:**
+Dr. Liyuan Hou — [liyuan.hou@usu.edu](mailto:liyuan.hou@usu.edu)
+Department of Civil and Environmental Engineering, Utah State University, Logan, UT 84322, USA
 
 ---
 
@@ -134,4 +147,4 @@ This project is licensed under the [MIT License](LICENSE).
 
 ---
 
-Would you like me to include **example Python code snippets** (e.g., correlation computation or Random Forest training) in the README to make it more hands-on for GitHub users?
+Would you like me to add a **“Cite this work”** section with a formatted BibTeX or DOI-style reference entry (for future publication or preprint citation)?
